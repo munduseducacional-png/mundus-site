@@ -21,6 +21,8 @@ window.addEventListener('scroll',checkRev);checkRev();
 var GA_ID='G-YB66SMPQ61';
 var LEAD_URL='https://script.google.com/macros/s/AKfycbw3XllRwpucY70shjUE5Wf1V_t_Bh3wLNjwg1_lRwghwtVM3oUMh3-cLJg6V7pFfbGp/exec';
 var WHATSAPP='5521974666258';
+// Fora do endereço oficial (prévias e testes) não mede visitas nem grava leads.
+if(location.hostname!=='munduseducacao.com.br')GA_ID=LEAD_URL='';
 
 // ── MEDIÇÃO ──
 // Só estatística de visitas: os recursos de anúncio ficam desligados.
@@ -86,6 +88,29 @@ function scrollCaptura(curso){
   document.getElementById('captura').scrollIntoView({behavior:'smooth'});
 }
 
+// ── BUSCA DO TOPO ──
+// Curso, ingresso ou cidade com página própria abre a página; o resto segue para o formulário.
+var PAGINAS_BUSCA={
+  'Bolsa ENEM':'/bolsa-pelo-enem-belford-roxo',
+  'PROUNI':'/prouni-belford-roxo',
+  'ENCCEJA':'/encceja-faculdade-belford-roxo',
+  'Bolsa Promocional':'/bolsas-promocionais',
+  'Transferência':'/transferencia-de-faculdade-com-desconto',
+  'Nova Iguaçu':'/faculdade-com-bolsa-nova-iguacu',
+  'Duque de Caxias':'/faculdade-com-bolsa-duque-de-caxias',
+  'São João de Meriti':'/faculdade-com-bolsa-sao-joao-de-meriti',
+  'Mesquita':'/faculdade-com-bolsa-mesquita'
+};
+function buscarBolsa(){
+  function v(id){var e=document.getElementById(id);return e?e.value:'';}
+  var curso=v('hCurso'),destino='';
+  if(curso){
+    var cartao=document.querySelector('.c-card[data-curso="'+curso+'"] a.c-card-cta');
+    if(cartao)destino=cartao.getAttribute('href');
+  }else destino=PAGINAS_BUSCA[v('hModal')||v('hCidade')]||'';
+  if(destino)location.href=destino;else scrollCaptura();
+}
+
 // ── CAROUSEL ──
 var cards=document.querySelectorAll('.c-card');
 var cIdx=0;
@@ -96,6 +121,7 @@ function buildCarousel(){
       var n=cards.length,diff=(i-cIdx+n)%n;
       if(diff===1||diff===2)carouselNext();
       else if(diff===n-1||diff===n-2)carouselPrev();
+      else if(diff===0){var l=el.querySelector('a.c-card-cta');if(l)location.href=l.href;} // o cartão do meio abre a página do curso
     });
     el.querySelector('.c-card-cta').addEventListener('click',function(e){
       e.stopPropagation();

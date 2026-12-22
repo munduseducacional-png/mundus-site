@@ -455,3 +455,4 @@ footer{background:#001a14;padding:64px 56px 28px;font-family:'Poppins',sans-seri
 #artigos .cidades-title{margin-top:56px}
 @media(max-width:1024px){#artigos .cartao div{padding:18px 18px 22px}#artigos .cartao h3{font-size:16px}}
 @media(max-width:768px){#artigos{padding:48px 20px}#artigos .artigos{grid-template-columns:1fr}#artigos .cartao div{padding:24px 26px 28px}#artigos .cartao h3{font-size:18px}}
+.faq details .faq-nota{margin:-6px 0 0!important;padding:0 22px 20px}
