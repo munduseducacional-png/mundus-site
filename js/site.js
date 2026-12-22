@@ -10,7 +10,7 @@ window.addEventListener('scroll',checkRev);checkRev();
 // GTM_ID: código do Google Tag Manager (GTM-XXXXXXX). Vazio = não carrega nada.
 // LEAD_URL: endereço que grava os leads. Vazio = o lead segue só pelo WhatsApp.
 var GTM_ID='';
-var LEAD_URL='';
+var LEAD_URL='https://script.google.com/macros/s/AKfycbw3XllRwpucY70shjUE5Wf1V_t_Bh3wLNjwg1_lRwghwtVM3oUMh3-cLJg6V7pFfbGp/exec';
 var WHATSAPP='5521974666258';
 
 // ── MEDIÇÃO ──
