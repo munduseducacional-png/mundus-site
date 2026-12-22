@@ -90,6 +90,7 @@ function buildCarousel(){
     });
     el.querySelector('.c-card-cta').addEventListener('click',function(e){
       e.stopPropagation();
+      if(this.tagName==='A')return; // curso com página própria
       scrollCaptura(el.dataset.curso);
     });
     var dot=document.createElement('div');
