@@ -436,7 +436,7 @@ footer{background:#001a14;padding:64px 56px 28px;font-family:'Poppins',sans-seri
   .nav-links.aberto a{padding:14px 0;font-size:16px}
   .nav-links.aberto .nav-cta{margin-top:10px;padding:14px 26px;font-size:14px;text-align:center}
 }
-/* Artigos na home */
+/* Artigos e cidades na home */
 .faq-link{color:var(--verde);font-weight:700;text-underline-offset:3px}
 #artigos{padding:64px 56px;background:#fff}
 #artigos .artigos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
@@ -452,6 +452,7 @@ footer{background:#001a14;padding:64px 56px 28px;font-family:'Poppins',sans-seri
 #artigos .links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
 #artigos .links a{border:1.5px solid var(--borda);border-radius:100px;padding:12px 20px;font-size:14px;font-weight:700;color:var(--verde);text-decoration:none;background:#fff}
 #artigos .links a:hover{border-color:var(--lima)}
+#artigos .cidades-title{margin-top:56px}
 @media(max-width:1024px){#artigos .cartao div{padding:18px 18px 22px}#artigos .cartao h3{font-size:16px}}
 @media(max-width:768px){#artigos{padding:48px 20px}#artigos .artigos{grid-template-columns:1fr}#artigos .cartao div{padding:24px 26px 28px}#artigos .cartao h3{font-size:18px}}
 .faq details .faq-nota{margin:-6px 0 0!important;padding:0 22px 20px}
