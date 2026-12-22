@@ -1,5 +1,14 @@
 // ── NAV ──
 window.addEventListener('scroll',function(){document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);});
+// Menu do celular
+(function(){
+  var b=document.querySelector('.nav-menu'),m=document.getElementById('menu');
+  if(!b||!m)return;
+  function abrir(v){m.classList.toggle('aberto',v);b.setAttribute('aria-expanded',v);b.setAttribute('aria-label',v?'Fechar o menu':'Abrir o menu');}
+  b.addEventListener('click',function(){abrir(!m.classList.contains('aberto'));});
+  m.addEventListener('click',function(e){if(e.target.closest('a'))abrir(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')abrir(false);});
+})();
 
 // ── REVEAL ──
 var rs=document.querySelectorAll('.rev');
