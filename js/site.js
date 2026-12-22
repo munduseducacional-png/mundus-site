@@ -103,7 +103,8 @@ var PAGINAS_BUSCA={
   'Nova Iguaçu':'/faculdade-com-bolsa-nova-iguacu',
   'Duque de Caxias':'/faculdade-com-bolsa-duque-de-caxias',
   'São João de Meriti':'/faculdade-com-bolsa-sao-joao-de-meriti',
-  'Mesquita':'/faculdade-com-bolsa-mesquita'
+  'Mesquita':'/faculdade-com-bolsa-mesquita',
+  'Guapimirim':'/faculdade-com-bolsa-guapimirim'
 };
 function buscarBolsa(){
   function v(id){var e=document.getElementById(id);return e?e.value:'';}
