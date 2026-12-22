@@ -424,5 +424,5 @@ footer{background:#001a14;padding:64px 56px 28px;font-family:'Poppins',sans-seri
 .faq details[open] summary::after{content:"–"}
 .faq details p{padding:0 22px 20px;font-size:15px;color:var(--muted);line-height:1.7}
 @media(max-width:768px){#perguntas{padding:48px 20px}}
-/* nota da bolsa de 100% no rodapé */
-.footer-nota{font-size:13px;line-height:1.7;color:rgba(255,255,255,.6);margin-bottom:18px}
+/* nota da bolsa de 100%, no pé das perguntas frequentes */
+.faq-nota{max-width:820px;margin:18px auto 0!important;padding:0 22px;font-size:13px!important;line-height:1.6!important;color:var(--muted)}
