@@ -339,7 +339,7 @@ footer{background:#001a14;padding:64px 56px 28px;font-family:'Poppins',sans-seri
 /* ══ MOBILE FIRST ══ */
 @media(max-width:768px){
   nav{padding:0 16px;height:58px}
-  nav img{height:30px !important}
+  nav img{height:30px !important;width:auto}
   .nav-links{display:none}
 
   #hero{padding:80px 20px 32px}
