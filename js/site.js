@@ -7,20 +7,27 @@ function checkRev(){rs.forEach(function(e){if(e.getBoundingClientRect().top<wind
 window.addEventListener('scroll',checkRev);checkRev();
 
 // ── CONFIGURAÇÃO ──
-// GTM_ID: código do Google Tag Manager (GTM-XXXXXXX). Vazio = não carrega nada.
+// GA_ID: código do Google Analytics (G-XXXXXXXXXX). Vazio = não mede nada.
 // LEAD_URL: endereço que grava os leads. Vazio = o lead segue só pelo WhatsApp.
-var GTM_ID='';
+var GA_ID='G-YB66SMPQ61';
 var LEAD_URL='https://script.google.com/macros/s/AKfycbw3XllRwpucY70shjUE5Wf1V_t_Bh3wLNjwg1_lRwghwtVM3oUMh3-cLJg6V7pFfbGp/exec';
 var WHATSAPP='5521974666258';
 
 // ── MEDIÇÃO ──
+// Só estatística de visitas: os recursos de anúncio ficam desligados.
+// O Analytics carrega depois da página, para não atrasar a abertura.
 window.dataLayer=window.dataLayer||[];
-function medir(evento,dados){window.dataLayer.push(Object.assign({event:evento},dados||{}));}
-if(GTM_ID){
-  window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
-  var gtm=document.createElement('script');
-  gtm.async=true;gtm.src='https://www.googletagmanager.com/gtm.js?id='+GTM_ID;
-  document.head.appendChild(gtm);
+function gtag(){window.dataLayer.push(arguments);}
+function medir(evento,dados){if(GA_ID)gtag('event',evento,dados||{});}
+if(GA_ID){
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+  gtag('js',new Date());
+  gtag('config',GA_ID,{allow_google_signals:false});
+  window.addEventListener('load',function(){
+    var ga=document.createElement('script');
+    ga.async=true;ga.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;
+    document.head.appendChild(ga);
+  });
 }
 document.addEventListener('click',function(e){
   var a=e.target.closest('a[href*="wa.me"]');
