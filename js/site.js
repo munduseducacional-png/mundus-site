@@ -104,6 +104,7 @@ var PAGINAS_BUSCA={
   'Duque de Caxias':'/faculdade-com-bolsa-duque-de-caxias',
   'São João de Meriti':'/faculdade-com-bolsa-sao-joao-de-meriti',
   'Mesquita':'/faculdade-com-bolsa-mesquita',
+  'Belford Roxo':'/faculdade-com-bolsa-belford-roxo',
   'Guapimirim':'/faculdade-com-bolsa-guapimirim'
 };
 function buscarBolsa(){
