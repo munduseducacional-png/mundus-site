@@ -6,6 +6,11 @@
       "source": "/insta",
       "destination": "/?utm_source=instagram&utm_medium=social&utm_campaign=bio",
       "permanent": false
+    },
+    {
+      "source": "/Insta",
+      "destination": "/?utm_source=instagram&utm_medium=social&utm_campaign=bio",
+      "permanent": false
     }
   ],
   "headers": [
