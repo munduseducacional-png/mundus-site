@@ -87,6 +87,7 @@ function buildCarousel(){
       var n=cards.length,diff=(i-cIdx+n)%n;
       if(diff===1||diff===2)carouselNext();
       else if(diff===n-1||diff===n-2)carouselPrev();
+      else if(diff===0){var l=el.querySelector('a.c-card-cta');if(l)location.href=l.href;} // o cartão do meio abre a página do curso
     });
     el.querySelector('.c-card-cta').addEventListener('click',function(e){
       e.stopPropagation();

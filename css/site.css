@@ -426,3 +426,4 @@ footer{background:#001a14;padding:64px 56px 28px;font-family:'Poppins',sans-seri
 @media(max-width:768px){#perguntas{padding:48px 20px}}
 /* nota da bolsa de 100%, no pé das perguntas frequentes */
 .faq-nota{max-width:820px;margin:18px auto 0!important;padding:0 22px;font-size:13px!important;line-height:1.6!important;color:var(--muted)}
+.faq details .faq-nota{margin:-6px 0 0!important;padding:0 22px 20px}
