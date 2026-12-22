@@ -95,6 +95,7 @@ var PAGINAS_BUSCA={
   'PROUNI':'/prouni-belford-roxo',
   'ENCCEJA':'/encceja-faculdade-belford-roxo',
   'Bolsa Promocional':'/bolsas-promocionais',
+  'Convênio':'/convenios-empresas',
   'Transferência':'/transferencia-de-faculdade-com-desconto',
   'Rio de Janeiro':'/faculdade-com-bolsa-rio-de-janeiro',
   'Niterói':'/faculdade-com-bolsa-niteroi',
