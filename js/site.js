@@ -126,7 +126,10 @@ function submitForm(){
 
   registrarLead({nome:n,whatsapp:w,email:e,curso:c},'formulario');
 
-  var msg=saudacao+' Meu nome é '+n+'.\nTenho interesse no curso de *'+c+'* e gostaria de saber mais sobre as bolsas de estudo.';
+  // Páginas de forma de ingresso informam a modalidade em data-ingresso.
+  var ing=document.querySelector('form[data-ingresso]');
+  ing=ing?'\nForma de ingresso: '+ing.dataset.ingresso+'.':'';
+  var msg=saudacao+' Meu nome é '+n+'.\nTenho interesse no curso de *'+c+'* e gostaria de saber mais sobre as bolsas de estudo.'+ing;
   var waUrl='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg);
   window.open(waUrl,'_blank');
 

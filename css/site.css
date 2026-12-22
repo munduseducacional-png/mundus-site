@@ -183,7 +183,7 @@ nav.scrolled{height:58px;box-shadow:0 4px 32px rgba(0,0,0,.3)}
 .b-teal{background:#ccfbf1;color:#134e4a}
 .ing-card h3{font-weight:800;font-size:17px;color:var(--verde);margin-bottom:8px}
 .ing-card p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px}
-.ing-link{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--verde);cursor:pointer;transition:gap .2s,color .2s}
+.ing-link{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--verde);cursor:pointer;text-decoration:none;transition:gap .2s,color .2s}
 .ing-link:hover{gap:10px;color:var(--lima2)}
 .ing-link svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 
