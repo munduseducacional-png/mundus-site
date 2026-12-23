@@ -49,12 +49,17 @@ document.addEventListener('click',function(e){
 // A mensagem do WhatsApp diz de onde a pessoa veio, para etiquetar o lead.
 // A origem do link (utm_source) vale para a visita inteira.
 var origemVisita=new URLSearchParams(location.search).get('utm_source')||'';
+var campanhaVisita=new URLSearchParams(location.search).get('utm_campaign')||'';
 try{
-  if(origemVisita)sessionStorage.setItem('origem',origemVisita);
-  else origemVisita=sessionStorage.getItem('origem')||'';
+  if(origemVisita){sessionStorage.setItem('origem',origemVisita);sessionStorage.setItem('campanha',campanhaVisita);}
+  else{origemVisita=sessionStorage.getItem('origem')||'';campanhaVisita=sessionStorage.getItem('campanha')||'';}
 }catch(e){}
-var saudacao=origemVisita.toLowerCase()==='instagram'?'Olá! Vim pelo Instagram.':'Olá! Vim pelo site.';
-document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){a.href=a.href.replace(encodeURIComponent('Olá! Vim pelo site.'),encodeURIComponent(saudacao));});
+var saudacao={instagram:'Olá! Vim pelo Instagram.',google:'Olá! Vim pelo anúncio do Google.'}[origemVisita.toLowerCase()]||'Olá! Vim pelo site.';
+document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+  // Há páginas que codificam o "!" como %21: compara o texto já decodificado.
+  var u=new URL(a.href),t=u.searchParams.get('text');
+  if(t&&t.indexOf('Olá! Vim pelo site.')===0)a.href=u.origin+u.pathname+'?text='+encodeURIComponent(t.replace('Olá! Vim pelo site.',saudacao));
+});
 var leadQuiz=null;
 var leadContado=false;
 // Não coloca nome, telefone nem e-mail no dataLayer (regra do GA4 e LGPD).
@@ -62,12 +67,11 @@ function registrarLead(lead,origem){
   // Quem faz o teste e depois manda o formulário conta como um lead só.
   if(!leadContado){leadContado=true;medir('generate_lead',{origem_formulario:origem,curso:lead.curso||'(não informado)',pagina:location.pathname});}
   if(!LEAD_URL)return;
-  var q=new URLSearchParams(location.search);
   var body=new URLSearchParams(lead);
   body.append('origem',origem);
   body.append('pagina',location.pathname);
   body.append('utm_source',origemVisita);
-  body.append('utm_campaign',q.get('utm_campaign')||'');
+  body.append('utm_campaign',campanhaVisita);
   fetch(LEAD_URL,{method:'POST',mode:'no-cors',keepalive:true,body:body}).catch(function(){});
 }
 
